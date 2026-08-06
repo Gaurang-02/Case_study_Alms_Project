@@ -1,0 +1,158 @@
+# Asset Liability Management System Project Rules
+
+## Project
+
+This is an enterprise Asset Liability Management system for authorized bank employees.
+
+The system manages and analyzes:
+
+- Bank assets
+- Bank liabilities
+- Interest-rate risk
+- Liquidity risk
+- Credit risk
+- Data quality
+- Maturity gaps
+- Net interest income
+- Scenario analysis
+- Employee access and permissions
+- Management reporting
+
+The application is intended for internal bank employees, not retail banking customers.
+
+---
+
+# Technology Stack
+
+## Backend
+
+- Java 17
+- Spring Boot 3
+- Spring Web
+- Spring Data JPA
+- Spring Security where configured
+- Oracle Database
+- Oracle JDBC Driver
+- Maven
+- MapStruct
+- Jakarta Validation
+- Swagger/OpenAPI
+- JUnit 5
+- Mockito
+- SLF4J
+- BCrypt password encoding
+
+## Frontend
+
+- Oracle JET
+- JavaScript
+- RequireJS/AMD
+- Knockout
+- Oracle JET CoreRouter
+- Oracle JET Components
+- Oracle JET Charts
+- HTML5
+- CSS3
+
+---
+
+# System Architecture
+
+Use the following application flow:
+
+Oracle JET Frontend
+→ REST API
+→ Spring Boot Controller
+→ Service/DAO Business Layer
+→ Spring Data JPA Repository
+→ Oracle Database
+
+Business logic must never be placed in:
+
+- Controllers
+- Repositories
+- Oracle JET HTML views
+- Oracle JET routing code
+
+All financial calculations must be performed in backend service classes.
+
+The frontend must display backend-calculated values and must not duplicate critical banking calculations.
+
+---
+
+# Existing Project Compatibility
+
+The current backend uses packages such as:
+
+- controller
+- dao
+- repository
+- model
+- dto
+- exception
+- config
+
+In this project:
+
+- `dao` currently represents the service/business layer.
+- `model` currently represents JPA entities.
+
+Do not create duplicate `service` and `entity` packages unless a complete package refactor is explicitly requested.
+
+When generating code, preserve the existing package structure unless the task specifically requests migration to a new structure.
+
+---
+
+# Approved Package Structure
+
+Use only the following packages unless explicitly requested:
+
+- controller
+- dao
+- repository
+- model
+- dto
+- mapper
+- exception
+- config
+- validator
+- common
+- util
+- logging
+
+Do not create new packages based on personal preference.
+
+Do not place unrelated classes in the same package.
+
+---
+
+# Coding Standards
+
+- Follow SOLID principles.
+- Follow Clean Code practices.
+- Use meaningful class, method, and variable names.
+- Keep methods small and focused.
+- Prefer constructor injection.
+- Never use field injection.
+- Never use `System.out.println()`.
+- Use SLF4J for logging.
+- Avoid duplicate code.
+- Avoid magic numbers.
+- Store thresholds and configurable values in configuration.
+- Use constants for repeated values.
+- Prefer immutable DTOs.
+- Do not suppress compiler warnings without a documented reason.
+- Do not leave TODO methods returning `null`.
+- Do not leave commented-out experimental code.
+- Do not use generic `Object` return types for business responses.
+- Do not cast objects only to hide type errors.
+- Ensure all generated code compiles.
+
+---
+
+# Banking Data-Type Rules
+
+Financial values must use:
+
+```java
+BigDecimal

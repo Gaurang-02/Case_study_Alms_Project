@@ -1,0 +1,1644 @@
+<div class="alm-dashboard">
+  <style>
+    .alm-dashboard {
+      --dash-navy: #0b3568;
+      --dash-blue: #0b4a8a;
+      --dash-sky: #1779ba;
+      --dash-text: #172b46;
+      --dash-muted: #65748a;
+      --dash-border: #dce5ef;
+      --dash-bg: #f4f7fb;
+      --dash-panel: #ffffff;
+      --dash-success: #16805c;
+      --dash-warning: #b56a00;
+      --dash-danger: #b53b3b;
+
+      min-height: calc(100vh - 72px);
+      padding: 28px 0 56px;
+      background: var(--dash-bg);
+      color: var(--dash-text);
+      font-size: 14px;
+    }
+
+    .alm-dashboard,
+    .alm-dashboard * {
+      box-sizing: border-box;
+    }
+
+    .alm-dashboard__shell {
+      width: min(1420px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .dashboard-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 30px;
+      border-radius: 18px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+
+      background: var(--dash-navy);
+      color: #ffffff;
+    }
+
+    .dashboard-hero::after {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -50px;
+      width: 250px;
+      height: 250px;
+      border: 44px solid rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .dashboard-hero__copy,
+    .dashboard-hero__actions {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-eyebrow {
+      margin: 0 0 8px;
+      color: #9fd6f5;
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-hero h1 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .dashboard-hero__subtext {
+      max-width: 680px;
+      margin: 9px 0 0;
+      color: #d7e7f7;
+      line-height: 1.6;
+    }
+
+    .dashboard-hero__meta {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dashboard-meta-pill {
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef7ff;
+      font-size: 0.76rem;
+    }
+
+    .dashboard-hero__actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+
+    .dashboard-button {
+      min-height: 42px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+    }
+
+    .dashboard-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .dashboard-button:focus-visible,
+    .dashboard-select:focus-visible {
+      outline: 3px solid rgba(95, 186, 235, 0.38);
+      outline-offset: 3px;
+    }
+
+    .dashboard-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .dashboard-button--light {
+      background: #ffffff;
+      color: var(--dash-navy);
+    }
+
+    .dashboard-button--outline {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .dashboard-button svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dashboard-notice {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid;
+      border-radius: 10px;
+
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+
+      line-height: 1.5;
+    }
+
+    .dashboard-notice::before {
+      content: "i";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .dashboard-notice--success {
+      border-color: #a9ddca;
+      background: #edf9f4;
+      color: #145d46;
+    }
+
+    .dashboard-notice--success::before {
+      background: #ccecdf;
+    }
+
+    .dashboard-notice--warning {
+      border-color: #f0d49d;
+      background: #fff8e9;
+      color: #77501a;
+    }
+
+    .dashboard-notice--warning::before {
+      background: #f9e5b9;
+    }
+
+    .dashboard-notice--error {
+      border-color: #efbaba;
+      background: #fff1f1;
+      color: #823333;
+    }
+
+    .dashboard-notice--error::before {
+      background: #f5cccc;
+    }
+
+    .dashboard-notice--info {
+      border-color: #b8d9ee;
+      background: #eef7fd;
+      color: #245877;
+    }
+
+    .dashboard-loader {
+      min-height: 380px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+
+      color: var(--dash-muted);
+    }
+
+    .dashboard-loader__spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #d8e5ef;
+      border-top-color: var(--dash-blue);
+      border-radius: 50%;
+      animation: dashboard-spin 0.8s linear infinite;
+    }
+
+    @keyframes dashboard-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .metric-grid {
+      margin-top: 20px;
+
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--dash-border);
+      border-radius: 13px;
+      background: var(--dash-panel);
+      box-shadow: 0 7px 18px rgba(20, 45, 75, 0.04);
+    }
+
+    .metric-card__topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-card__label {
+      color: var(--dash-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+    }
+
+    .metric-card__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #ebf4fb;
+      color: var(--dash-blue);
+    }
+
+    .metric-card__icon svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .metric-card__value {
+      margin-top: 13px;
+      color: var(--dash-text);
+      font-size: clamp(1.15rem, 1.7vw, 1.48rem);
+      font-weight: 760;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .metric-card__caption {
+      min-height: 34px;
+      margin-top: 6px;
+      color: var(--dash-muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .metric-card--positive .metric-card__value {
+      color: var(--dash-success);
+    }
+
+    .metric-card--negative .metric-card__value {
+      color: var(--dash-danger);
+    }
+
+    .dashboard-record-strip {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border: 1px solid var(--dash-border);
+      border-radius: 11px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+
+      background: #ffffff;
+      color: var(--dash-muted);
+      font-size: 0.78rem;
+    }
+
+    .dashboard-record-strip__items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .dashboard-record-strip strong {
+      color: var(--dash-text);
+      font-weight: 700;
+    }
+
+    .dashboard-section {
+      margin-top: 22px;
+    }
+
+    .dashboard-section__heading {
+      margin-bottom: 12px;
+
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dashboard-section__heading h2 {
+      margin: 0;
+      color: var(--dash-text);
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .dashboard-section__heading p {
+      margin: 4px 0 0;
+      color: var(--dash-muted);
+      font-size: 0.82rem;
+    }
+
+    .dashboard-chart-grid,
+    .dashboard-analysis-grid,
+    .dashboard-table-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .dashboard-chart-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-analysis-grid {
+      grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(300px, 0.85fr);
+    }
+
+    .dashboard-table-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .asset-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .asset-type-card {
+      padding: 16px;
+      border: 1px solid var(--dash-border);
+      border-radius: 12px;
+      background: var(--dash-panel);
+      color: var(--dash-text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .asset-type-card:hover,
+    .asset-type-card.is-selected {
+      border-color: #1779ba;
+      box-shadow: 0 7px 18px rgba(23, 121, 186, 0.14);
+    }
+
+    .asset-type-card__label,
+    .asset-type-card__count {
+      display: block;
+    }
+
+    .asset-type-card__label {
+      font-weight: 700;
+    }
+
+    .asset-type-card__principal {
+      display: block;
+      margin-top: 8px;
+      color: #0b4a8a;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .asset-type-card__count {
+      margin-top: 4px;
+      color: var(--dash-muted);
+      font-size: 0.78rem;
+    }
+
+    .dashboard-panel__type-summary {
+      padding: 14px 14px 4px;
+      border-bottom: 1px solid var(--dash-border);
+    }
+
+    .dashboard-panel__type-summary p {
+      margin: 0 0 10px;
+      color: var(--dash-muted);
+      font-size: 0.77rem;
+    }
+
+    .dashboard-panel__show-all {
+      border-color: #0b4a8a;
+      background: #ffffff;
+      color: #0b4a8a;
+    }
+
+    .dashboard-panel__show-all:hover:not(:disabled) {
+      background: #eaf3fb;
+    }
+
+    .dashboard-panel {
+      min-width: 0;
+      border: 1px solid var(--dash-border);
+      border-radius: 14px;
+      background: var(--dash-panel);
+      box-shadow: 0 7px 18px rgba(20, 45, 75, 0.04);
+    }
+
+    .dashboard-panel--wide {
+      grid-column: 1 / -1;
+    }
+
+    .dashboard-panel__header {
+      padding: 17px 19px 0;
+
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dashboard-panel__header h3 {
+      margin: 0;
+      color: var(--dash-text);
+      font-size: 0.98rem;
+    }
+
+    .dashboard-panel__header p {
+      margin: 5px 0 0;
+      color: var(--dash-muted);
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+
+    .dashboard-panel__body {
+      padding: 8px 14px 16px;
+    }
+
+    .dashboard-panel__body--table {
+      padding: 8px 0 0;
+    }
+
+    .dashboard-chart {
+      display: block;
+      width: 100%;
+      height: 285px;
+    }
+
+    .dashboard-chart--wide {
+      height: 330px;
+    }
+
+    .dashboard-chart--scenario {
+      height: 300px;
+    }
+
+    .dashboard-empty {
+      min-height: 240px;
+      padding: 30px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+      color: var(--dash-muted);
+      line-height: 1.6;
+    }
+
+    .dashboard-select-wrap {
+      min-width: 190px;
+    }
+
+    .dashboard-select-wrap label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--dash-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .dashboard-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 0 34px 0 11px;
+      border: 1px solid #cbd7e4;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--dash-text);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+
+    .scenario-result {
+      margin: 0 8px 8px;
+      padding: 13px 14px;
+      border-radius: 10px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+
+      background: #f4f7fb;
+    }
+
+    .scenario-result span {
+      display: block;
+      color: var(--dash-muted);
+      font-size: 0.74rem;
+    }
+
+    .scenario-result strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--dash-text);
+      font-size: 1.05rem;
+    }
+
+    .scenario-result__impact {
+      max-width: 230px;
+      text-align: right;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .scenario-result--positive strong,
+    .scenario-result--positive .scenario-result__impact {
+      color: var(--dash-success);
+    }
+
+    .scenario-result--negative strong,
+    .scenario-result--negative .scenario-result__impact {
+      color: var(--dash-danger);
+    }
+
+    .risk-list {
+      margin: 0;
+      padding: 10px 16px 17px;
+      list-style: none;
+    }
+
+    .risk-alert {
+      padding: 13px 0;
+      border-bottom: 1px solid #e7edf4;
+
+      display: grid;
+      grid-template-columns: 9px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .risk-alert:last-child {
+      border-bottom: 0;
+    }
+
+    .risk-alert__dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: #7e8da1;
+    }
+
+    .risk-alert h4 {
+      margin: 0;
+      color: var(--dash-text);
+      font-size: 0.83rem;
+    }
+
+    .risk-alert p {
+      margin: 4px 0 0;
+      color: var(--dash-muted);
+      font-size: 0.75rem;
+      line-height: 1.45;
+    }
+
+    .risk-alert__level {
+      padding: 4px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .risk-alert--high .risk-alert__dot {
+      background: var(--dash-danger);
+    }
+
+    .risk-alert--high .risk-alert__level {
+      background: #fdeaea;
+      color: #9b3030;
+    }
+
+    .risk-alert--medium .risk-alert__dot {
+      background: var(--dash-warning);
+    }
+
+    .risk-alert--medium .risk-alert__level {
+      background: #fff2d8;
+      color: #85520c;
+    }
+
+    .risk-alert--good .risk-alert__dot {
+      background: var(--dash-success);
+    }
+
+    .risk-alert--good .risk-alert__level {
+      background: #e6f6ef;
+      color: #156046;
+    }
+
+    .risk-alert--info .risk-alert__dot {
+      background: var(--dash-sky);
+    }
+
+    .risk-alert--info .risk-alert__level {
+      background: #e8f3fb;
+      color: #27658e;
+    }
+
+    .dashboard-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .dashboard-data-table {
+      width: 100%;
+      min-width: 690px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .dashboard-data-table th,
+    .dashboard-data-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #e7edf4;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .dashboard-data-table th {
+      background: #f7f9fc;
+      color: #607087;
+      font-size: 0.67rem;
+      font-weight: 750;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-data-table td {
+      color: #43526a;
+      font-size: 0.77rem;
+    }
+
+    .dashboard-data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .dashboard-data-table tbody tr:hover {
+      background: #f9fbfd;
+    }
+
+    .dashboard-data-table__name {
+      color: var(--dash-text) !important;
+      font-weight: 700;
+    }
+
+    .dashboard-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1000;
+
+      max-width: min(360px, calc(100% - 32px));
+      padding: 12px 15px;
+      border-radius: 9px;
+
+      background: #102b4e;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(15, 38, 67, 0.2);
+
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+
+    .dashboard-module-nav {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      margin-bottom: 16px;
+      padding: 9px;
+      border: 1px solid var(--dash-border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(20, 45, 75, 0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .dashboard-module-nav a {
+      padding: 9px 13px;
+      border-radius: 8px;
+      color: var(--dash-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .dashboard-module-nav a:hover,
+    .dashboard-module-nav a:focus-visible {
+      background: #eaf3fb;
+      color: var(--dash-blue);
+    }
+
+    #dashboard-overview,
+    #assets,
+    #liabilities,
+    #risk-management,
+    #scenario-analysis {
+      scroll-margin-top: 90px;
+    }
+
+    @media (max-width: 1220px) {
+      .metric-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .dashboard-hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .dashboard-chart-grid,
+      .dashboard-analysis-grid,
+      .dashboard-table-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-panel--wide {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .alm-dashboard {
+        padding-top: 16px;
+      }
+
+      .alm-dashboard__shell {
+        width: min(100% - 28px, 1420px);
+      }
+
+      .dashboard-hero {
+        padding: 23px 20px;
+        border-radius: 14px;
+      }
+
+      .dashboard-hero__actions {
+        width: 100%;
+      }
+
+      .dashboard-button {
+        flex: 1;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-record-strip,
+      .dashboard-section__heading,
+      .dashboard-panel__header,
+      .scenario-result {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .dashboard-record-strip__time,
+      .scenario-result__impact {
+        text-align: left;
+      }
+
+      .dashboard-select-wrap {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-hero__actions {
+        flex-direction: column;
+      }
+
+      .dashboard-chart,
+      .dashboard-chart--wide,
+      .dashboard-chart--scenario {
+        height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dashboard-button {
+        transition: none;
+      }
+
+      .dashboard-loader__spinner {
+        animation-duration: 1.8s;
+      }
+    }
+  </style>
+
+  <main class="alm-dashboard__shell">
+    <!-- Removed dashboard-module-nav as per requirement to keep only top navigation -->
+
+    <section
+      id="dashboard-overview"
+      class="dashboard-hero"
+      aria-labelledby="dashboard-title">
+
+      <div class="dashboard-hero__copy">
+        <p class="dashboard-eyebrow">
+          ALM control center
+        </p>
+
+        <h1 id="dashboard-title">
+          Welcome back,
+          <span data-bind="text: userFirstName"></span>
+        </h1>
+
+        <p class="dashboard-hero__subtext">
+          Review the current asset and liability position,
+          maturity gaps, liquidity coverage, and
+          interest-rate scenarios from one dashboard.
+        </p>
+
+        <div class="dashboard-hero__meta">
+          <span
+            class="dashboard-meta-pill"
+            data-bind="text: userEmail">
+          </span>
+
+          <span
+            class="dashboard-meta-pill"
+            data-bind="text: dataSourceText">
+          </span>
+        </div>
+      </div>
+
+      <div class="dashboard-hero__actions">
+        <button
+          class="dashboard-button dashboard-button--outline"
+          type="button"
+          data-bind="click: refreshData, disable: isLoading">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6v5h-5M4 18v-5h5"/>
+            <path d="M6.1 9a7 7 0 0 1 11.7-2.5L20 11M4 13l2.2 4.5A7 7 0 0 0 17.9 15"/>
+          </svg>
+
+          Refresh
+        </button>
+
+        <button
+          class="dashboard-button dashboard-button--light"
+          type="button"
+          data-bind="click: exportCsv, disable: isLoading">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>
+          </svg>
+
+          Export report
+        </button>
+      </div>
+    </section>
+
+    <div
+      class="dashboard-notice"
+      role="status"
+      aria-live="polite"
+      data-bind="
+        visible: statusMessage,
+        text: statusMessage,
+        css: statusClass
+      ">
+    </div>
+
+    <div
+      class="dashboard-loader"
+      data-bind="visible: isLoading"
+      role="status"
+      aria-live="polite">
+
+      <span
+        class="dashboard-loader__spinner"
+        aria-hidden="true">
+      </span>
+
+      <span>
+        Loading asset, liability, account, and scenario data…
+      </span>
+    </div>
+
+    <!-- ko ifnot: isLoading -->
+
+    <section
+      class="metric-grid"
+      aria-label="ALM summary metrics">
+
+      <article class="metric-card">
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            Total assets
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M4 19V9m5 10V5m5 14v-7m5 7V3M2 21h20"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: totalAssetsText">
+        </div>
+
+        <div
+          class="metric-card__caption"
+          data-bind="text: assetRecordText">
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            Total liabilities
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: totalLiabilitiesText">
+        </div>
+
+        <div
+          class="metric-card__caption"
+          data-bind="text: liabilityRecordText">
+        </div>
+      </article>
+
+      <article
+        class="metric-card"
+        data-bind="css: netPositionClass">
+
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            Net position
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M4 12h16M12 4v16"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: netPositionText">
+        </div>
+
+        <div class="metric-card__caption">
+          Assets less liabilities
+        </div>
+      </article>
+
+      <article
+        class="metric-card"
+        data-bind="css: niiClass">
+
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            Annual NII
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2v20M17 6.5c0-1.9-2.2-3.3-5-3.3S7 4.6 7 6.5s2.2 3.2 5 3.2 5 1.4 5 3.2-2.2 3.3-5 3.3-5-1.4-5-3.3"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: netInterestIncomeText">
+        </div>
+
+        <div class="metric-card__caption">
+          Interest income less interest expense
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            Rate spread
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M5 19 19 5M7 7h.01M17 17h.01"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: spreadText">
+        </div>
+
+        <div class="metric-card__caption">
+          Yield
+          <span data-bind="text: assetYieldText"></span>
+          · Cost
+          <span data-bind="text: liabilityCostText"></span>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-card__topline">
+          <span class="metric-card__label">
+            90-day liquidity
+          </span>
+
+          <span
+            class="metric-card__icon"
+            aria-hidden="true">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2s7 7.2 7 12a7 7 0 1 1-14 0c0-4.8 7-12 7-12Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <div
+          class="metric-card__value"
+          data-bind="text: liquidityCoverageText">
+        </div>
+
+        <div
+          class="metric-card__caption"
+          data-bind="text: liquidityCoverageCaption">
+        </div>
+      </article>
+    </section>
+
+    <div
+      class="dashboard-record-strip"
+      aria-label="Dashboard record status">
+
+      <div class="dashboard-record-strip__items">
+        <span>
+          <strong data-bind="text: assetRecordText"></strong>
+          loaded
+        </span>
+
+        <span>
+          <strong data-bind="text: liabilityRecordText"></strong>
+          loaded
+        </span>
+
+        <span>
+          <strong data-bind="text: accountRecordText"></strong>
+          tracked
+        </span>
+
+        <span>
+          <strong data-bind="text: scenarioRecordText"></strong>
+          available
+        </span>
+      </div>
+
+      <span class="dashboard-record-strip__time">
+        Last updated:
+        <strong data-bind="text: lastUpdatedText"></strong>
+      </span>
+    </div>
+
+    <section
+      class="dashboard-section"
+      aria-labelledby="composition-title">
+
+      <div class="dashboard-section__heading">
+        <div>
+          <h2 id="composition-title">
+            Balance-sheet composition
+          </h2>
+
+          <p>
+            Distribution of the current asset and liability records.
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-chart-grid">
+        <article class="dashboard-panel">
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Asset mix</h3>
+              <p>Principal by asset category</p>
+            </div>
+          </header>
+
+          <div class="dashboard-panel__body">
+            <!-- ko if: hasAssets -->
+
+            <oj-chart
+              class="dashboard-chart"
+              type="pie"
+              data="[[assetMixDataProvider]]"
+              legend="[[chartLegend]]"
+              style-defaults="[[assetPieStyle]]"
+              animation-on-display="auto"
+              hover-behavior="dim"
+              aria-label="Asset composition chart">
+
+              <template slot="itemTemplate">
+                <oj-chart-item
+                  value="[[$current.data.value]]"
+                  series-id="[[$current.data.series]]"
+                  group-id="[[[$current.data.group]]]"
+                  color="[[$current.data.color]]"
+                  short-desc="[[$current.data.shortDesc]]">
+                </oj-chart-item>
+              </template>
+            </oj-chart>
+
+            <!-- /ko -->
+
+            <div
+              class="dashboard-empty"
+              data-bind="visible: !hasAssets()">
+              No asset records are available.
+            </div>
+          </div>
+        </article>
+
+        <article class="dashboard-panel">
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Liability mix</h3>
+              <p>
+                Outstanding amount by liability category
+              </p>
+            </div>
+          </header>
+
+          <div class="dashboard-panel__body">
+            <!-- ko if: hasLiabilities -->
+
+            <oj-chart
+              class="dashboard-chart"
+              type="pie"
+              data="[[liabilityMixDataProvider]]"
+              legend="[[chartLegend]]"
+              style-defaults="[[liabilityPieStyle]]"
+              animation-on-display="auto"
+              hover-behavior="dim"
+              aria-label="Liability composition chart">
+
+              <template slot="itemTemplate">
+                <oj-chart-item
+                  value="[[$current.data.value]]"
+                  series-id="[[$current.data.series]]"
+                  group-id="[[[$current.data.group]]]"
+                  color="[[$current.data.color]]"
+                  short-desc="[[$current.data.shortDesc]]">
+                </oj-chart-item>
+              </template>
+            </oj-chart>
+
+            <!-- /ko -->
+
+            <div
+              class="dashboard-empty"
+              data-bind="visible: !hasLiabilities()">
+              No liability records are available.
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="dashboard-panel dashboard-panel--wide">
+
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Maturity profile</h3>
+
+              <p>
+                Assets and liabilities grouped by remaining term
+                · values shown in ₹ lakh
+              </p>
+            </div>
+          </header>
+
+          <div class="dashboard-panel__body">
+            <oj-chart
+              class="dashboard-chart dashboard-chart--wide"
+              type="bar"
+              orientation="vertical"
+              stack="off"
+              data="[[maturityDataProvider]]"
+              legend="[[chartLegend]]"
+              style-defaults="[[maturityChartStyle]]"
+              animation-on-display="auto"
+              animation-on-data-change="auto"
+              hover-behavior="dim"
+              aria-label="Asset and liability maturity profile chart">
+
+              <template slot="itemTemplate">
+                <oj-chart-item
+                  value="[[$current.data.value]]"
+                  series-id="[[$current.data.series]]"
+                  group-id="[[[$current.data.group]]]"
+                  color="[[$current.data.color]]"
+                  short-desc="[[$current.data.shortDesc]]">
+                </oj-chart-item>
+              </template>
+            </oj-chart>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      id="risk-management"
+      class="dashboard-section"
+      aria-labelledby="risk-title">
+
+      <div class="dashboard-section__heading">
+        <div>
+          <h2 id="risk-title">
+            Risk and scenario analysis
+          </h2>
+
+          <p>
+            Compare annual net interest income under
+            parallel interest-rate changes.
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-analysis-grid">
+        <article id="scenario-analysis" class="dashboard-panel">
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Net interest income scenarios</h3>
+
+              <p>
+                Green bars improve NII; red bars reduce
+                NII versus the base case.
+              </p>
+            </div>
+
+            <div class="dashboard-select-wrap">
+              <label for="dashboard-scenario">
+                Selected scenario
+              </label>
+
+              <select
+                id="dashboard-scenario"
+                class="dashboard-select"
+                data-bind="
+                  options: scenarioOptions,
+                  optionsText: 'name',
+                  optionsValue: 'id',
+                  value: selectedScenarioId,
+                  event: { change: announceScenario }
+                ">
+              </select>
+            </div>
+          </header>
+
+          <div class="dashboard-panel__body">
+            <oj-chart
+              class="dashboard-chart dashboard-chart--scenario"
+              type="bar"
+              orientation="vertical"
+              data="[[scenarioDataProvider]]"
+              style-defaults="[[scenarioChartStyle]]"
+              legend="[[hiddenLegend]]"
+              animation-on-display="auto"
+              animation-on-data-change="auto"
+              aria-label="Net interest income scenario chart">
+
+              <template slot="itemTemplate">
+                <oj-chart-item
+                  value="[[$current.data.value]]"
+                  series-id="[[$current.data.series]]"
+                  group-id="[[[$current.data.group]]]"
+                  color="[[$current.data.color]]"
+                  short-desc="[[$current.data.shortDesc]]">
+                </oj-chart-item>
+              </template>
+            </oj-chart>
+
+            <div
+              class="scenario-result"
+              data-bind="css: selectedScenarioClass">
+
+              <div>
+                <span>Estimated annual NII</span>
+
+                <strong
+                  data-bind="text: selectedScenarioNiiText">
+                </strong>
+              </div>
+
+              <div
+                class="scenario-result__impact"
+                data-bind="text: scenarioImpactText">
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside
+          class="dashboard-panel"
+          aria-labelledby="alerts-title">
+
+          <header class="dashboard-panel__header">
+            <div>
+              <h3 id="alerts-title">
+                Risk observations
+              </h3>
+
+              <p>
+                Automated checks from the currently loaded records
+              </p>
+            </div>
+          </header>
+
+          <ul
+            class="risk-list"
+            data-bind="foreach: riskAlerts">
+
+            <li
+              class="risk-alert"
+              data-bind="css: cssClass">
+
+              <span
+                class="risk-alert__dot"
+                aria-hidden="true">
+              </span>
+
+              <div>
+                <h4 data-bind="text: title"></h4>
+                <p data-bind="text: description"></p>
+              </div>
+
+              <span
+                class="risk-alert__level"
+                data-bind="text: level">
+              </span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section
+      class="dashboard-section"
+      aria-labelledby="positions-title">
+
+      <div class="dashboard-section__heading">
+        <div>
+          <h2 id="positions-title">
+            Position details
+          </h2>
+
+          <p>Principal, rate, maturity, and estimated simple interest remaining until maturity by record.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-table-grid">
+        <article id="assets" class="dashboard-panel">
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Assets</h3>
+              <p data-bind="text: filteredAssetRecordText"></p>
+            </div>
+            <button type="button" class="dashboard-button dashboard-panel__show-all"
+                    data-bind="click: clearAssetTypeFilter">Show all details</button>
+          </header>
+
+          <div class="dashboard-panel__type-summary">
+            <p>Assets by loan type — select a type to view its records.</p>
+            <div class="asset-type-grid" data-bind="foreach: assetTypeSummaries">
+              <button type="button" class="asset-type-card"
+                      data-bind="click: $parent.selectAssetType, css: { 'is-selected': $parent.selectedAssetType() === rawType }, attr: { 'aria-pressed': $parent.selectedAssetType() === rawType ? 'true' : 'false' }">
+                <span class="asset-type-card__label" data-bind="text: type"></span>
+                <span class="asset-type-card__principal" data-bind="text: principalText"></span>
+                <span class="asset-type-card__count" data-bind="text: countText"></span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="dashboard-panel__body dashboard-panel__body--table">
+
+            <div class="dashboard-table-scroll">
+              <table
+                class="dashboard-data-table"
+                aria-label="Asset details">
+
+                <thead>
+                  <tr>
+                    <th scope="col">Asset</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Principal</th>
+                    <th scope="col">Rate</th>
+                    <th scope="col">Maturity</th>
+                    <th scope="col">Interest until maturity</th>
+                  </tr>
+                </thead>
+
+                <tbody data-bind="foreach: filteredAssetRows">
+                  <tr>
+                    <td
+                      class="dashboard-data-table__name"
+                      data-bind="text: name">
+                    </td>
+
+                    <td data-bind="text: type"></td>
+                    <td data-bind="text: amountText"></td>
+                    <td data-bind="text: rateText"></td>
+                    <td data-bind="text: maturityText"></td>
+                    <td data-bind="text: incomeText"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="dashboard-empty"
+              data-bind="visible: !filteredAssetRows().length">
+              No asset records are available.
+            </div>
+          </div>
+        </article>
+
+        <article id="liabilities" class="dashboard-panel">
+          <header class="dashboard-panel__header">
+            <div>
+              <h3>Liabilities</h3>
+              <p data-bind="text: filteredLiabilityRecordText"></p>
+            </div>
+            <button type="button" class="dashboard-button dashboard-panel__show-all"
+                    data-bind="click: clearLiabilityTypeFilter">Show all details</button>
+          </header>
+
+          <div class="dashboard-panel__type-summary">
+            <p>Liabilities by type — select a type to view its records.</p>
+            <div class="asset-type-grid" data-bind="foreach: liabilityTypeSummaries">
+              <button type="button" class="asset-type-card"
+                      data-bind="click: $parent.selectLiabilityType, css: { 'is-selected': $parent.selectedLiabilityType() === rawType }, attr: { 'aria-pressed': $parent.selectedLiabilityType() === rawType ? 'true' : 'false' }">
+                <span class="asset-type-card__label" data-bind="text: type"></span>
+                <span class="asset-type-card__principal" data-bind="text: amountText"></span>
+                <span class="asset-type-card__count" data-bind="text: countText"></span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="dashboard-panel__body dashboard-panel__body--table">
+
+            <div class="dashboard-table-scroll">
+              <table
+                class="dashboard-data-table"
+                aria-label="Liability details">
+
+                <thead>
+                  <tr>
+                    <th scope="col">Liability</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Rate</th>
+                    <th scope="col">Maturity</th>
+                    <th scope="col">Interest until maturity</th>
+                  </tr>
+                </thead>
+
+                <tbody data-bind="foreach: filteredLiabilityRows">
+                  <tr>
+                    <td
+                      class="dashboard-data-table__name"
+                      data-bind="text: name">
+                    </td>
+
+                    <td data-bind="text: type"></td>
+                    <td data-bind="text: amountText"></td>
+                    <td data-bind="text: rateText"></td>
+                    <td data-bind="text: maturityText"></td>
+                    <td data-bind="text: expenseText"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="dashboard-empty"
+              data-bind="visible: !filteredLiabilityRows().length">
+              No liability records are available.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- /ko -->
+  </main>
+
+  <div
+    class="dashboard-toast"
+    role="status"
+    aria-live="polite"
+    data-bind="
+      visible: toastMessage,
+      text: toastMessage
+    ">
+  </div>
+</div>

@@ -1,0 +1,252 @@
+<div class="landing-page">
+
+  <!-- HERO -->
+  <section class="hero section-shell" aria-labelledby="hero-title">
+
+    <div class="hero__content">
+      <p class="eyebrow">Asset Liability Management</p>
+
+      <h1 id="hero-title">
+        Understand balance-sheet risk with greater clarity.
+      </h1>
+
+      <p class="hero__lede">
+        Monitor assets, liabilities, liquidity, and financial risk from one
+        connected platform.
+      </p>
+
+      <div class="hero__actions">
+        <a
+          class="button button--primary button-animate"
+          href="?ojr=signup"
+          data-bind="click: goToSignup, visible: !isAuthenticated()"
+          style="color: white;">
+          Create account
+        </a>
+
+        <a
+          class="button button--secondary"
+          href="#features"
+          data-bind="click: scrollToFeatures">
+          View features
+        </a>
+      </div>
+
+      <div class="hero__highlights" aria-label="Platform highlights">
+        <span>✓ Unified risk view</span>
+        <span>✓ Scenario analysis</span>
+        <span>✓ Clear reporting</span>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__image-frame">
+        <img
+          src="css/images/alm-banking-hero.png"
+          alt="Bank, financial professionals, savings, and investment illustration"
+          width="1536"
+          height="1024"
+          decoding="async"
+          fetchpriority="high">
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- FEATURES -->
+  <section
+    id="features"
+    class="section section-shell"
+    aria-labelledby="features-title">
+
+    <div class="section-heading section-heading--center">
+      <p class="eyebrow">Core capabilities</p>
+
+      <h2 id="features-title">
+        Essential tools for better financial decisions
+      </h2>
+
+      <p>
+        Review the risks that affect earnings, liquidity, and balance-sheet
+        stability.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 18V9m5 9V5m5 13v-7m5 7V3M2 21h20"/>
+          </svg>
+        </span>
+
+        <h3>Interest-rate risk</h3>
+
+        <p>
+          Review repricing gaps, duration, and the impact of rate changes.
+        </p>
+      </article>
+
+
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v20M17 6.5c0-1.9-2.2-3.3-5-3.3S7 4.6 7 6.5s2.2 3.2 5 3.2 5 1.4 5 3.2-2.2 3.3-5 3.3-5-1.4-5-3.3"/>
+          </svg>
+        </span>
+
+        <h3>Liquidity management</h3>
+
+        <p>
+          Monitor funding needs, maturity gaps, and available liquid resources.
+        </p>
+      </article>
+
+
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4v6h6M20 20v-6h-6"/>
+            <path d="M5.1 15a8 8 0 0 0 13.8 2M18.9 9A8 8 0 0 0 5.1 7"/>
+          </svg>
+        </span>
+
+        <h3>Scenario analysis</h3>
+
+        <p>
+          Compare how market and interest-rate scenarios affect performance.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section
+    id="how-it-works"
+    class="section section--tinted"
+    aria-labelledby="workflow-title">
+
+    <div class="section-shell">
+
+      <div class="section-heading section-heading--center">
+        <p class="eyebrow">Simple workflow</p>
+
+        <h2 id="workflow-title">
+          Move from data to insight
+        </h2>
+      </div>
+
+      <ol class="workflow__steps">
+
+        <li>
+          <span class="workflow__number">01</span>
+
+          <div>
+            <h3>Capture</h3>
+            <p>Add asset and liability information.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="workflow__number">02</span>
+
+          <div>
+            <h3>Analyze</h3>
+            <p>Measure gaps, liquidity, and risk exposure.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="workflow__number">03</span>
+
+          <div>
+            <h3>Report</h3>
+            <p>Review results and communicate decisions.</p>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section
+    id="about"
+    class="section section-shell about"
+    aria-labelledby="about-title">
+
+    <div>
+      <p class="eyebrow">About ALM Suite</p>
+
+      <h2 id="about-title">
+        One clear view of financial risk.
+      </h2>
+    </div>
+
+    <div class="about__copy">
+      <p>
+        ALM Suite connects assets, liabilities, liquidity, and risk analysis so
+        financial teams can make informed and responsible decisions.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section
+    id="contact"
+    class="section section-shell"
+    data-bind="visible: !isAuthenticated()"
+    aria-labelledby="contact-title">
+
+    <div class="final-cta">
+
+      <div>
+        <p class="eyebrow eyebrow--light">Get started</p>
+
+        <h2 id="contact-title" style="color: white;">
+          Make balance-sheet risk easier to understand.
+        </h2>
+
+        <p>
+          Create an account or sign in to continue.
+        </p>
+      </div>
+
+      <div class="final-cta__actions">
+
+        <a
+          class="button button--light button-animate"
+          href="?ojr=signup"
+          data-bind="click: goToSignup"
+          style="color: blue;">
+          Create account
+        </a>
+
+        <a
+          class="button button--outline-light"
+          href="?ojr=login"
+          data-bind="click: goToLogin">
+          Log in
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <div
+    class="toast"
+    role="status"
+    aria-live="polite"
+    data-bind="visible: flashMessage, text: flashMessage">
+  </div>
+
+</div>

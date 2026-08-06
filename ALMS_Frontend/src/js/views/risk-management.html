@@ -1,0 +1,57 @@
+<main class="risk-page" aria-labelledby="risk-page-title">
+  <div class="risk-page__header">
+    <div>
+      <p class="eyebrow">Risk oversight</p>
+      <h1 id="risk-page-title">Risk Management</h1>
+      <p class="risk-page__lede">Database-calculated interest-rate, liquidity, credit and data-quality indicators.</p>
+    </div>
+    <div class="risk-page__actions">
+      <span class="risk-page__updated" data-bind="text: lastUpdatedText"></span>
+      <button type="button" class="button button--secondary" data-bind="click: refresh, enable: !isLoading()" aria-label="Refresh all risk assessments">
+        <span data-bind="text: isLoading() ? 'Refreshing…' : 'Refresh'"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="risk-page__loading" role="status" aria-live="polite" data-bind="visible: isLoading">
+    Loading risk assessments…
+  </div>
+  <div class="risk-page__error form-status form-status--error" role="alert" data-bind="visible: pageError, text: pageError"></div>
+
+  <section class="risk-grid" aria-label="Risk assessments">
+    <article class="risk-card" aria-labelledby="interest-risk-title">
+      <div class="risk-card__header"><h2 id="interest-risk-title">Interest-rate risk</h2><!-- ko if: interestRate --><span class="risk-status" data-bind="text: interestRate().riskLevel, css: riskClass(interestRate().riskLevel)"></span><!-- /ko --></div>
+      <!-- ko if: interestError --><p class="risk-card__error" role="alert" data-bind="text: interestError"></p><!-- /ko -->
+      <!-- ko if: interestRate -->
+      <dl class="risk-metrics">
+        <div><dt>Rate shock</dt><dd data-bind="text: formatPercent(interestRate().shockPercent)"></dd></div>
+        <div><dt>Current NII</dt><dd data-bind="text: formatCurrency(interestRate().currentNetInterestIncome)"></dd></div>
+        <div><dt>Shocked NII</dt><dd data-bind="text: formatCurrency(interestRate().shockedNetInterestIncome)"></dd></div>
+        <div><dt>NII impact</dt><dd data-bind="text: formatCurrency(interestRate().netInterestIncomeImpact)"></dd></div>
+        <div><dt>Asset count</dt><dd data-bind="text: formatNumber(interestRate().assetCount)"></dd></div>
+        <div><dt>Liability count</dt><dd data-bind="text: formatNumber(interestRate().liabilityCount)"></dd></div>
+      </dl>
+      <!-- /ko --><!-- ko if: !interestRate() && !interestError() --><p class="risk-card__empty">No interest-rate risk data is available.</p><!-- /ko -->
+    </article>
+
+    <article class="risk-card" aria-labelledby="liquidity-risk-title">
+      <div class="risk-card__header"><h2 id="liquidity-risk-title">Liquidity risk</h2><!-- ko if: liquidity --><span class="risk-status" data-bind="text: liquidity().riskLevel, css: riskClass(liquidity().riskLevel)"></span><!-- /ko --></div>
+      <!-- ko if: liquidityError --><p class="risk-card__error" role="alert" data-bind="text: liquidityError"></p><!-- /ko -->
+      <!-- ko if: liquidity --><dl class="risk-metrics">
+        <div><dt>Analysis horizon</dt><dd data-bind="text: formatNumber(liquidity().assessmentHorizonDays) + ' days'"></dd></div><div><dt>Liquid assets</dt><dd data-bind="text: formatCurrency(liquidity().liquidAssets)"></dd></div><div><dt>Short-term liabilities</dt><dd data-bind="text: formatCurrency(liquidity().shortTermLiabilities)"></dd></div><div><dt>Coverage</dt><dd data-bind="text: formatPercent(liquidity().liquidityCoveragePercent)"></dd></div><div><dt>Funding gap</dt><dd data-bind="text: formatCurrency(liquidity().fundingGap)"></dd></div>
+      </dl><!-- /ko --><!-- ko if: !liquidity() && !liquidityError() --><p class="risk-card__empty">No liquidity risk data is available.</p><!-- /ko -->
+    </article>
+
+    <article class="risk-card" aria-labelledby="credit-risk-title">
+      <div class="risk-card__header"><h2 id="credit-risk-title">Credit risk</h2><!-- ko if: credit --><span class="risk-status" data-bind="text: credit().riskLevel, css: riskClass(credit().riskLevel)"></span><!-- /ko --></div>
+      <!-- ko if: creditError --><p class="risk-card__error" role="alert" data-bind="text: creditError"></p><!-- /ko -->
+      <!-- ko if: credit --><dl class="risk-metrics"><div><dt>Total customers</dt><dd data-bind="text: formatNumber(credit().totalCustomers)"></dd></div><div><dt>Average credit score</dt><dd data-bind="text: formatNumber(credit().averageCreditScore)"></dd></div><div><dt>Total credit exposure</dt><dd data-bind="text: formatCurrency(credit().totalCreditExposure)"></dd></div><div><dt>High-risk exposure</dt><dd data-bind="text: formatCurrency(credit().highRiskExposure)"></dd></div><div><dt>High-risk exposure</dt><dd data-bind="text: formatPercent(credit().highRiskExposurePercent)"></dd></div></dl><div class="risk-distribution" aria-label="Customer distribution"><span>Low <strong data-bind="text: formatNumber(credit().lowRiskCustomers)"></strong></span><span>Medium <strong data-bind="text: formatNumber(credit().mediumRiskCustomers)"></strong></span><span>High <strong data-bind="text: formatNumber(credit().highRiskCustomers)"></strong></span></div><!-- /ko --><!-- ko if: !credit() && !creditError() --><p class="risk-card__empty">No credit risk data is available.</p><!-- /ko -->
+    </article>
+
+    <article class="risk-card" aria-labelledby="quality-risk-title">
+      <div class="risk-card__header"><h2 id="quality-risk-title">Data quality</h2><!-- ko if: dataQuality --><span class="risk-status" data-bind="text: dataQuality().qualityStatus, css: riskClass(dataQuality().qualityStatus)"></span><!-- /ko --></div>
+      <!-- ko if: qualityError --><p class="risk-card__error" role="alert" data-bind="text: qualityError"></p><!-- /ko -->
+      <!-- ko if: dataQuality --><dl class="risk-metrics"><div><dt>Total records</dt><dd data-bind="text: formatNumber(dataQuality().totalRecords)"></dd></div><div><dt>Invalid records</dt><dd data-bind="text: formatNumber(dataQuality().invalidRecords)"></dd></div><div><dt>Completeness</dt><dd data-bind="text: formatPercent(dataQuality().completenessPercent)"></dd></div><div><dt>Invalid assets</dt><dd data-bind="text: formatNumber(dataQuality().invalidAssetRecords)"></dd></div><div><dt>Invalid liabilities</dt><dd data-bind="text: formatNumber(dataQuality().invalidLiabilityRecords)"></dd></div><div><dt>Invalid customers</dt><dd data-bind="text: formatNumber(dataQuality().invalidCustomerRecords)"></dd></div></dl><!-- /ko --><!-- ko if: !dataQuality() && !qualityError() --><p class="risk-card__empty">No data-quality results are available.</p><!-- /ko -->
+    </article>
+  </section>
+</main>

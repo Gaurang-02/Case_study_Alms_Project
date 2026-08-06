@@ -1,0 +1,114 @@
+<section class="auth-page" aria-labelledby="signup-title">
+  <div class="auth-layout section-shell auth-layout--signup">
+    <aside class="auth-story auth-story--signup" aria-label="ALM Suite account benefits">
+      <a class="auth-story__back" href="?ojr=home" data-bind="click: goHome">
+        <span aria-hidden="true">←</span> Back to home
+      </a>
+      <div class="auth-story__content">
+        <p class="eyebrow eyebrow--light">Secure signup</p>
+        <h4>Create your employee account</h4>
+      </div>
+      <div class="auth-story__graphic" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </aside>
+
+    <div class="auth-panel">
+      <div class="auth-panel__heading">
+        <p class="eyebrow">Signup</p>
+        <h3 id="signup-title">Create a bank employee account</h3>
+        <p>Use your official employee details. New accounts receive the ALM_ANALYST role.</p>
+      </div>
+
+      <div class="form-status" role="alert" aria-live="assertive"
+           data-bind="visible: statusMessage, text: statusMessage, css: {'form-status--error': statusType() === 'error', 'form-status--success': statusType() === 'success'}"></div>
+
+      <form class="auth-form" data-bind="submit: signup" novalidate>
+        <div class="auth-form__columns"><div class="field-group"><oj-input-text label-hint="Department" value="{{department}}" required></oj-input-text></div></div>
+        <div class="field-group">
+          <oj-input-text id="signup-name"
+                         class="auth-input"
+                         label-hint="Full name"
+                         placeholder="Your full name"
+                         value="{{fullName}}"
+                         required
+                         autocomplete="name"
+                         aria-describedby="signup-name-error"
+                         on-value-changed="[[touchName]]">
+          </oj-input-text>
+          <p id="signup-name-error" class="field-error" data-bind="visible: fullNameError, text: fullNameError"></p>
+        </div>
+
+        <div class="field-group">
+          <oj-input-text id="signup-email"
+                         class="auth-input"
+                         label-hint="Email address"
+                         placeholder="name@company.com"
+                         value="{{email}}"
+                         required
+                         autocomplete="email"
+                         virtual-keyboard="email"
+                         aria-describedby="signup-email-error"
+                         on-value-changed="[[touchEmail]]">
+          </oj-input-text>
+          <p id="signup-email-error" class="field-error" data-bind="visible: emailError, text: emailError"></p>
+        </div>
+
+        <div class="auth-form__columns">
+          <div class="field-group">
+            <oj-input-password id="signup-password"
+                               class="auth-input"
+                               label-hint="Password"
+                               placeholder="At least 8 characters"
+                               value="{{password}}"
+                               required
+                               autocomplete="new-password"
+                               mask-icon="visible"
+                               aria-describedby="signup-password-help signup-password-error"
+                               on-value-changed="[[touchPassword]]">
+            </oj-input-password>
+            <p id="signup-password-help" class="field-help">Use 8+ characters with at least one letter and one number.</p>
+            <p id="signup-password-error" class="field-error" data-bind="visible: passwordError, text: passwordError"></p>
+          </div>
+
+          <div class="field-group">
+            <oj-input-password id="signup-confirm-password"
+                               class="auth-input"
+                               label-hint="Confirm password"
+                               placeholder="Repeat your password"
+                               value="{{confirmPassword}}"
+                               required
+                               autocomplete="new-password"
+                               mask-icon="visible"
+                               aria-describedby="signup-confirm-error"
+                               on-value-changed="[[touchConfirmPassword]]">
+            </oj-input-password>
+            <p id="signup-confirm-error" class="field-error" data-bind="visible: confirmPasswordError, text: confirmPasswordError"></p>
+          </div>
+        </div>
+
+        <label class="checkbox-control checkbox-control--terms" for="accept-terms">
+          <input id="accept-terms" type="checkbox" data-bind="checked: termsAccepted, event: {change: touchTerms}">
+          <span>I agree to use this demo responsibly and acknowledge that production access requires approved terms and a server-side privacy policy.</span>
+        </label>
+        <p class="field-error" data-bind="visible: termsError, text: termsError"></p>
+
+        <button class="button button--primary button--large button--block auth-submit"
+                type="submit"
+                data-bind="disable: submitDisabled, attr: {'aria-busy': isBusy() ? 'true' : 'false'}">
+          <span class="button-spinner" aria-hidden="true" data-bind="visible: isBusy"></span>
+          <span data-bind="text: isBusy() ? 'Creating account…' : 'Signup'"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="?ojr=login" data-bind="click: goToLogin">Log in</a>
+      </p>
+
+      <p class="auth-note">
+        Accounts are stored in the connected Oracle database through the Spring Boot API.
+      </p>
+    </div>
+  </div>
+</section>

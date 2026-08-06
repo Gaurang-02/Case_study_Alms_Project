@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+ Copyright (c) 2014, 2026, Oracle and/or its affiliates.
+ Licensed under The Universal Permissive License (UPL), Version 1.0
+ as shown at https://oss.oracle.com/licenses/upl/
+ -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+    <meta name="description" content="ALM Suite helps financial teams monitor liquidity, interest-rate exposure, credit risk, and balance-sheet scenarios in one place.">
+    <meta name="theme-color" content="#0b3b82">
+    <title>ALM Suite | Asset Liability Management</title>
+
+    <link rel="icon" href="css/images/JET-Favicon-Red-32x32.png" type="image/x-icon">
+
+    <!-- The Oracle JET theme is injected by the OJET build. -->
+    <!-- injector:theme -->
+    <!-- endinjector -->
+    <link rel="stylesheet" href="css/app.css" type="text/css">
+  </head>
+  <body class="alm-app-body">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div id="globalBody" class="app-shell">
+      <div id="announce" class="sr-only" tabindex="-1" :aria-live="[[manner]]" aria-atomic="true">
+        <p id="ariaLiveMessage" data-bind="text: message"></p>
+      </div>
+
+      <header class="site-header" role="banner">
+        <div class="site-header__inner">
+          <a class="brand" href="?ojr=home"
+             data-bind="click: goBrand, attr: { href: isAuthenticated() ? '?ojr=dashboard' : '?ojr=home' }"
+             aria-label="ALM Suite home">
+            <span class="brand__mark" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="brand__copy">
+              <strong>ALM</strong>
+              <small>SUITE</small>
+            </span>
+          </a>
+
+          <button class="nav-toggle" type="button"
+                  data-bind="click: toggleMobileNav, attr: {'aria-expanded': mobileNavOpen() ? 'true' : 'false'}"
+                  aria-controls="primary-navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+
+          <nav id="primary-navigation" class="primary-nav"
+               data-bind="css: {'is-open': mobileNavOpen}"
+               aria-label="Primary navigation">
+            <div class="primary-nav__links" data-bind="visible: !isAuthenticated()">
+              <a href="?ojr=home" data-bind="click: goHome, css: {'is-active': isHomeRoute}">Home</a>
+              <a href="?ojr=home#features" data-bind="click: goFeatures">Features</a>
+              <a href="?ojr=home#about" data-bind="click: goAbout">About</a>
+              <a href="?ojr=home#contact" data-bind="click: goContact">Contact</a>
+            </div>
+
+            <div class="primary-nav__actions" data-bind="visible: !isAuthenticated()">
+              <a class="button button--ghost button--small" href="?ojr=login"
+                 data-bind="click: goToLogin, css: {'is-current': currentRoute() === 'login'}">Log in</a>
+                <a class="button button--primary button--small" href="?ojr=signup"
+                  data-bind="click: goToSignup, css: {'is-current': currentRoute() === 'signup'}">Signup</a>
+            </div>
+
+            <div class="primary-nav__user" data-bind="visible: isAuthenticated">
+              <a href="?ojr=dashboard" data-bind="click:goDashboard">Overview</a>
+              <a href="?ojr=assets" data-bind="click:goAssets">Assets</a>
+              <a href="?ojr=liabilities" data-bind="click:goLiabilities">Liabilities</a>
+              <a href="?ojr=risk-management" data-bind="click:goRisk">Risk Management</a>
+              <a href="?ojr=scenarios" data-bind="click:goScenarios">Scenario Analysis</a>
+              <span class="user-chip" data-bind="text: currentUserName"></span>
+              <button class="button button--ghost button--small" type="button" data-bind="click: signOut">Sign out</button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-main" tabindex="-1">
+        <oj-module config="[[moduleAdapter.koObservableConfig]]"></oj-module>
+      </main>
+
+      <footer class="site-footer" role="contentinfo">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a class="brand brand--footer" href="?ojr=home"
+               data-bind="click: goBrand, attr: { href: isAuthenticated() ? '?ojr=dashboard' : '?ojr=home' }"
+               aria-label="ALM Suite home">
+              <span class="brand__mark" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span class="brand__copy"><strong>ALM</strong><small>SUITE</small></span>
+            </a>
+            <p>Clearer balance-sheet decisions through connected risk, liquidity, and scenario insights.</p>
+          </div>
+
+          <div class="site-footer__links">
+            <h2>Product</h2>
+            <a href="?ojr=home#features" data-bind="click: goFeatures">Features</a>
+            <a href="?ojr=home#how-it-works" data-bind="click: goHowItWorks">How it works</a>
+            <a href="?ojr=home#about" data-bind="click: goAbout">About</a>
+          </div>
+
+          <div class="site-footer__links">
+            <h2>Access</h2>
+            <a href="?ojr=login" data-bind="click: goToLogin, visible: !isAuthenticated()">Log in</a>
+            <a href="?ojr=signup" data-bind="click: goToSignup, visible: !isAuthenticated()">Signup</a>
+            <a href="?ojr=home#contact" data-bind="click: goContact">Contact</a>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span data-bind="text: currentYear"></span> ALM Suite.</span>
+          <span>Built for responsible financial risk management.</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- injector:scripts -->
+    <!-- endinjector -->
+  </body>
+</html>
